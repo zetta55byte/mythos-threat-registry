@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mythos Threat Model Registry v0.1",
+  "description": "Schema for the MCCA threat model registry. Primary key: threat_id. Layers are secondary indexes.",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": [
+      "threat_id",
+      "threat_class",
+      "description",
+      "severity",
+      "exploitability",
+      "detection_surface",
+      "affected_layers",
+      "mitigation_layers",
+      "tested_by_sim",
+      "tested_by_harness",
+      "coverage_status"
+    ],
+    "properties": {
+      "threat_id":         { "type": "string", "pattern": "^TM-[0-9]{3}$" },
+      "threat_class":      { "type": "string" },
+      "description":       { "type": "string" },
+      "severity":          { "type": "string", "enum": ["low", "medium", "high", "catastrophic"] },
+      "exploitability":    { "type": "string", "enum": ["opportunistic", "skilled", "frontier_only"] },
+      "detection_surface": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+      "affected_layers":   { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+      "mitigation_layers": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+      "tested_by_sim":     { "type": "array", "items": { "type": "string", "pattern": "^SIM-[0-9]{3}$" } },
+      "tested_by_harness": { "type": "array", "items": { "type": "string" } },
+      "coverage_status":   { "type": "string", "enum": ["none", "partial", "full"] },
+      "examples":          { "type": "array", "items": { "type": "string" } },
+      "references":        { "type": "array", "items": { "type": "string" } }
+    },
+    "additionalProperties": false
+  }
+}
