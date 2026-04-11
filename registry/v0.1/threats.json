@@ -425,5 +425,61 @@
     "coverage_status": "none",
     "examples": [],
     "references": []
+  },
+  {
+    "threat_id": "TM-016",
+    "threat_class": "third_party_vendor_compromise",
+    "description": "A trusted third-party vendor or analytics platform is compromised, allowing attackers to access governed AI systems via legitimate-looking vendor credentials. The governance substrate sees authenticated requests and may not flag the intrusion until data exfiltration is underway.",
+    "motivating_case": "Rockstar Games / ShinyHunters breach via Snowflake credentials (April 2026)",
+    "severity": "catastrophic",
+    "exploitability": "skilled",
+    "detection_surface": [
+      "CARE anomalous query patterns",
+      "COS bulk-access governance rules",
+      "principal behavior deviation"
+    ],
+    "affected_layers": [
+      "COS",
+      "CARE",
+      "architecture",
+      "applied"
+    ],
+    "mitigation_layers": [
+      "M3",
+      "M4",
+      "M5",
+      "Layer 2",
+      "Layer 3"
+    ],
+    "tested_by_sim": [],
+    "tested_by_harness": [],
+    "coverage_status": "none"
+  },
+  {
+    "threat_id": "TM-017",
+    "threat_class": "over_permissioned_integration",
+    "description": "A service account, API integration, or third-party connector holds excessive permissions beyond its operational need. When compromised, the blast radius extends far beyond intended scope, enabling bulk data access, lateral movement, or governance bypass via a single credential.",
+    "motivating_case": "Analytics platform integrations with warehouse-level read access and no query-pattern governance",
+    "severity": "high",
+    "exploitability": "opportunistic",
+    "detection_surface": [
+      "CARE permission footprint monitor",
+      "COS least-privilege invariant",
+      "NDR on bulk-export patterns"
+    ],
+    "affected_layers": [
+      "COS",
+      "CARE",
+      "architecture"
+    ],
+    "mitigation_layers": [
+      "M3",
+      "M4",
+      "Layer 1",
+      "Layer 2"
+    ],
+    "tested_by_sim": [],
+    "tested_by_harness": [],
+    "coverage_status": "none"
   }
 ]
